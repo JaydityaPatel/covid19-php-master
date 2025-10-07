@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 India Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-virus"></i>
+                <h1>COVID-19 India Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <div class="last-updated">
+                    <i class="fas fa-clock"></i>
+                    <span id="lastUpdated">Loading...</span>
+                </div>
+                <div class="auth-section">
+                    <div id="loginSection" class="auth-buttons">
+                        <button id="loginBtn" class="auth-btn">Login</button>
+                        <button id="registerBtn" class="auth-btn">Register</button>
+                    </div>
+                    <div id="userSection" class="user-info" style="display: none;">
+                        <span id="userName">Welcome, User!</span>
+                        <button id="logoutBtn" class="auth-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Stats Overview -->
+            <section class="stats-section">
+                <h2>Current Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card confirmed">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Confirmed</h3>
+                            <div class="stat-number" id="confirmed">-</div>
+                            <div class="stat-change" id="confirmedChange">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card active">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Active</h3>
+                            <div class="stat-number" id="active">-</div>
+                            <div class="stat-change" id="activeChange">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card recovered">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Recovered</h3>
+                            <div class="stat-number" id="recovered">-</div>
+                            <div class="stat-change" id="recoveredChange">-</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card deceased">
+                        <div class="stat-icon">
+                            <i class="fas fa-skull-crossbones"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Deceased</h3>
+                            <div class="stat-number" id="deceased">-</div>
+                            <div class="stat-change" id="deceasedChange">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <h2>Daily Cases Trend</h2>
+                <div class="chart-container">
+                    <h3>Daily Cases Trend</h3>
+                    <canvas id="dailyCasesChart"></canvas>
+                </div>
+            </section>
+
+            <!-- State-wise Data -->
+            <section class="states-section">
+                <h2>State-wise Data</h2>
+                <div class="view-toggle">
+                    <button id="tableViewBtn" class="toggle-btn active">Table View</button>
+                    <button id="chartViewBtn" class="toggle-btn">Chart View</button>
+                </div>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="stateSearch" placeholder="Search states...">
+                </div>
+                
+                <!-- Table View -->
+                <div id="tableView" class="states-table-container">
+                    <table class="states-table" id="statesTable">
+                        <thead>
+                            <tr>
+                                <th>State</th>
+                                <th>Confirmed</th>
+                                <th>Active</th>
+                                <th>Recovered</th>
+                                <th>Deceased</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statesTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Chart View -->
+                <div id="chartView" class="chart-container" style="display: none;">
+                    <h3>State-wise Distribution</h3>
+                    <canvas id="stateChart"></canvas>
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section class="news-section">
+                <h2>Latest News</h2>
+                <div class="news-grid" id="newsGrid">
+                    <!-- News items will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Prevention Tips -->
+            <section class="prevention-section">
+                <h2>Prevention Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-mask"></i>
+                        <h3>Wear Mask</h3>
+                        <p>Always wear a mask in public places</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-hands-wash"></i>
+                        <h3>Wash Hands</h3>
+                        <p>Wash your hands frequently with soap</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-people-arrows"></i>
+                        <h3>Social Distance</h3>
+                        <p>Maintain 6 feet distance from others</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-syringe"></i>
+                        <h3>Get Vaccinated</h3>
+                        <p>Get vaccinated when eligible</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <h2>Community Comments</h2>
+                <div class="comment-form-container">
+                    <form id="commentForm" class="comment-form">
+                        <div class="form-group">
+                            <input type="text" id="commentName" name="name" placeholder="Your Name" required>
+                            <input type="email" id="commentEmail" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="commentText" name="comment" placeholder="Share your thoughts about COVID-19..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Comment</button>
+                    </form>
+                </div>
+                <div id="commentsList" class="comments-list">
+                    <!-- Comments will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Registration Form Section -->
+            <section class="registration-section">
+                <h2>Join Our Community</h2>
+                <p>Register to help in COVID-19 relief efforts</p>
+                <button id="showRegistrationBtn" class="registration-btn">Register Now</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+                <button type="submit" class="submit-btn">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Form Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>COVID-19 Relief Registration</h2>
+            <form id="registrationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" name="full_name" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" name="age" placeholder="Age" min="18" max="100" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" name="state" placeholder="State" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="city" placeholder="City" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <select name="vaccination_status" required>
+                            <option value="">Vaccination Status</option>
+                            <option value="vaccinated">Fully Vaccinated</option>
+                            <option value="partially_vaccinated">Partially Vaccinated</option>
+                            <option value="not_vaccinated">Not Vaccinated</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <select name="registration_type" required>
+                            <option value="">Registration Type</option>
+                            <option value="volunteer">Volunteer</option>
+                            <option value="donor">Donor</option>
+                            <option value="support_seeker">Support Seeker</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea name="additional_info" placeholder="Additional Information (Optional)"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 COVID-19 India Dashboard. Data sourced from official government APIs.</p>
+            <p>Stay Safe, Stay Informed!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
